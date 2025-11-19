@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Predictive Engagement – Elektroautos (Demo)</title>
+  <style>
+    /* Simple, modern styling */
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0;background:linear-gradient(180deg,#071029 0%, #071B2A 100%);color:#e6eef6}
+    header{padding:28px 32px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{margin:0;font-size:20px}
+    main{display:grid;grid-template-columns:1fr 420px;gap:24px;padding:24px 32px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(2,6,23,0.6);}
+    .hero{padding:22px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+    .faq-list{display:grid;gap:10px}
+    .faq{background:var(--glass);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .faq .title{font-weight:600}
+    .faq .meta{font-size:13px;color:var(--muted);margin-top:6px}
+    .panel{padding:8px 12px;margin-top:8px;border-radius:8px;background:rgba(255,255,255,0.02)}
+    .chat-widget{position:fixed;right:24px;bottom:24px;width:360px;max-width:calc(100% - 48px);z-index:60}
+    .chat-header{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px 10px 0 0;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#032;}
+    .chat-body{height:280px;overflow:auto;padding:12px;background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.35));}
+    .chat-input{display:flex;padding:10px;border-radius:0 0 10px 10px;background:rgba(0,0,0,0.35)}
+    .btn{background:var(--accent);color:#022;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .agent-card{display:flex;gap:12px;align-items:center}
+    .agent-avatar{width:48px;height:48px;border-radius:10px;background:linear-gradient(180deg,#fff2,#fff0);display:flex;align-items:center;justify-content:center;color:#052;font-weight:700}
+    .context{font-size:13px;color:var(--muted);margin-top:8px}
+    footer{padding:18px 32px;color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:600;color:var(--muted)}
+    @media (max-width:920px){main{grid-template-columns:1fr;padding:16px} .chat-widget{right:12px;bottom:12px;width:94%}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">PE</div>
+      <div>
+        <h1>Predictive Engagement – Demo (Elektroautos)</h1>
+        <div style="font-size:13px;color:var(--muted)">Proaktive Nutzeransprache, Intent‑Erkennung & Agentenübergabe</div>
+      </div>
+    </div>
+    <div class="pill">Demo • Keine echten Daten</div>
+  </header>
+
+  <main>
+    <section>
+      <div class="card hero">
+        <h2>Willkommen — So funktioniert die Demo</h2>
+        <p class="context">Diese Seite simuliert, wie <strong>Genesys Predictive Engagement</strong> einen Besucher erkennt, sein Anliegen einschätzt und proaktiv einen Chat oder eine Weiterleitung an einen Mitarbeiter auslöst. Klicke oder scrolle durch die Themen unten — das System wird dein Verhalten bewerten.</p>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="card">
+        <h3>Häufige Anliegen (klicke zum Lesen / Lesen erzeugt Intent‑Score)</h3>
+        <div class="faq-list" id="faqList">
+          <div class="faq" data-intent="reichweite">
+            <div class="title">Welche Reichweite hat ein Elektroauto?</div>
+            <div class="meta">Technische Daten, Akkugröße, WLTP</div>
+            <div class="panel" hidden>Unsere Modelle: 250–650 km WLTP. Reichweite variiert je nach Modell, Fahrstil, Temperatur und Topographie. Nutz unseren Reichweitenrechner für eine genauere Schätzung.</div>
+          </div>
+
+          <div class="faq" data-intent="kosten">
+            <div class="title">Was kostet ein Elektrofahrzeug?</div>
+            <div class="meta">Listenpreise, Leasing, Betriebskosten</div>
+            <div class="panel" hidden>Basispreise beginnen bei etwa 30.000 € und steigen je nach Ausstattung. Berücksichtige Förderungen und niedrigere Betriebskosten.</div>
+          </div>
+
+          <div class="faq" data-intent="foerderung">
+            <div class="title">Gibt es staatliche Förderungen?</div>
+            <div class="meta">Umweltbonus, lokale Förderprogramme, steuerliche Vorteile</div>
+            <div class="panel" hidden>Es existieren nationale und teilweise regionale Förderungen. Prüfe aktuelle Programme — wir helfen dir gern bei der Einordnung.</div>
+          </div>
+
+          <div class="faq" data-intent="vorteile">
+            <div class="title">Welche Vorteile hat ein Elektroauto?</div>
+            <div class="meta">Umwelt, Wartung, Fahrspaß</div>
+            <div class="panel" hidden>Geringere lokale Emissionen, weniger bewegliche Teile, sofortiges Drehmoment, mögliche Steuervergünstigungen.</div>
+          </div>
+
+          <div class="faq" data-intent="nachteile">
+            <div class="title">Welche Nachteile haben Elektroautos?</div>
+            <div class="meta">Ladeinfrastruktur, Reichweitenangst, Akkuverschleiß</div>
+            <div class="panel" hidden>Aktuelle Herausforderungen: Ladezeiten, Reichweite unter Extrembedingungen, Anschaffungskosten (abhängig von Subventionen).</div>
+          </div>
+
+          <div class="faq" data-intent="ladezeit">
+            <div class="title">Wie lange dauert ein Ladevorgang?</div>
+            <div class="meta">AC, DC, Heimladung, Schnellladung</div>
+            <div class="panel" hidden>Von 30 min (Schnellladung auf 80 %) bis zu mehreren Stunden bei AC‑Ladung zu Hause. Hängt von Ladeleistung und Akku ab.</div>
+          </div>
+
+          <div class="faq" data-intent="geschichte">
+            <div class="title">Geschichte von Elektroautos</div>
+            <div class="meta">Historie, Meilensteine</div>
+            <div class="panel" hidden>Elektrofahrzeuge existieren seit dem 19. Jahrhundert — moderne Ära begann mit Verbesserungen bei Batterien und Ladeinfrastruktur.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="card">
+        <h3>Reisekontext & Aktionen</h3>
+        <p class="context">Die Demo wertet Dauer, Klicks und Navigation und ordnet Punkte zu. Erreicht ein Thema einen Schwellenwert, wird proaktiv ein Chat oder ein Angebot angezeigt.</p>
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn" id="simulatePurchase">Simuliere Kaufabsicht</button>
+          <button class="btn ghost" id="resetDemo">Reset Demo</button>
+          <button class="btn ghost" id="showLog">Zeige Ereignislog</button>
+        </div>
+        <pre id="log" style="margin-top:12px;background:rgba(0,0,0,0.3);padding:12px;border-radius:8px;display:none;max-height:180px;overflow:auto"></pre>
+      </div>
+
+    </section>
+
+    <aside>
+      <div class="card">
+        <h3>Live‑Chat (Simulation)</h3>
+        <div style="margin-top:10px;color:var(--muted);font-size:13px">Der Chat öffnet sich automatisch, wenn Predictive Engagement ein relevantes Anliegen erkennt.</div>
+        <div style="height:12px"></div>
+        <div class="agent-card">
+          <div class="agent-avatar">EA</div>
+          <div>
+            <div style="font-weight:700">E‑Mobilitäts‑Expertin</div>
+            <div class="context">Online • Durchschnittsantwortzeit: &lt; 30s</div>
+          </div>
+        </div>
+
+        <div class="context" style="margin-top:14px">Aktueller Kontext:</div>
+        <div id="currentContext" class="context">— noch nichts erkannt —</div>
+
+        <div style="height:12px"></div>
+        <button class="btn" id="connectAgent">Mit Mitarbeiter verbinden</button>
+        <div style="height:10px"></div>
+        <button class="btn ghost" id="viewActionMap">Action Map anzeigen</button>
+      </div>
+
+      <div style="height:12px"></div>
+      <div class="card">
+        <h4>Warum das funktioniert</h4>
+        <ul style="color:var(--muted);font-size:13px;line-height:1.5">
+          <li>Erkennung von Intent anhand Klicks & Verweildauer</li>
+          <li>Proaktive Ansprache erhöht Conversion</li>
+          <li>Kontext‑übergabe an Agenten verbessert Effizienz</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Chat widget (hidden until triggered) -->
+  <div class="chat-widget" id="chatWidget" hidden>
+    <div class="chat-header">
+      <div style="font-weight:800">E‑Mobilitäts‑Chat</div>
+      <div style="margin-left:auto;font-size:13px;color:#052">Proaktiv</div>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px">System: Hallo! Ich sehe, dass Sie Fragen zu Elektroautos haben. Wählen Sie ein Anliegen oder schreiben Sie Ihre Frage.</div>
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="Ihre Nachricht..." style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit" />
+      <button class="btn" id="sendChat">Senden</button>
+    </div>
+  </div>
+
+  <!-- Agent modal (shows when connecting) -->
+  <div id="agentModal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:80">
+    <div style="width:880px;max-width:94%;background:linear-gradient(180deg,#071124,#07192a);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)">
+      <div style="display:flex;gap:14px;align-items:center">
+        <div class="agent-avatar" style="width:64px;height:64px">EA</div>
+        <div style="flex:1">
+          <div style="font-weight:800">Sie werden verbunden mit: E‑Mobilitäts‑Expertin</div>
+          <div class="context">Kontext wird an den Mitarbeiter übergeben – inklusive besuchter Seiten und erkannten Anliegen.</div>
+        </div>
+        <div><button class="btn" id="endSession">Beenden</button></div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:12px">
+        <div style="flex:1">
+          <h4 style="margin:6px 0">Besucher‑Journey (automatisch erfasst)</h4>
+          <pre id="journey" style="background:rgba(0,0,0,0.25);padding:12px;border-radius:8px;max-height:220px;overflow:auto">— keine Daten —</pre>
+        </div>
+        <div style="width:320px">
+          <h4 style="margin:6px 0">Erkannte Anliegen (Scores)</h4>
+          <div id="scores" style="background:rgba(0,0,0,0.25);padding:12px;border-radius:8px"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn ghost" id="sendTranscript">Transkript an Agent senden</button>
+        <button class="btn" id="confirmConnect">Verbinden</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>© Demo – Predictive Engagement (Elektroautos) • Nicht produktiv</footer>
+
+  <script>
+    // Simple predictive logic simulator
+    const faqList = document.getElementById('faqList');
+    const faqs = [...faqList.querySelectorAll('.faq')];
+    const chatWidget = document.getElementById('chatWidget');
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+    const sendChat = document.getElementById('sendChat');
+    const currentContext = document.getElementById('currentContext');
+    const connectAgent = document.getElementById('connectAgent');
+    const agentModal = document.getElementById('agentModal');
+    const journeyEl = document.getElementById('journey');
+    const scoresEl = document.getElementById('scores');
+    const logEl = document.getElementById('log');
+
+    let journey = [];
+    let scores = {reichweite:0,costs:0,foerderung:0,vorteile:0,nachteile:0,ladezeit:0,geschichte:0};
+    let intentMap = {reichweite:'reichweite',kosten:'costs',foerderung:'foerderung',vorteile:'vorteile',nachteile:'nachteile',ladezeit:'ladezeit',geschichte:'geschichte'};
+
+    function log(evt){
+      const line = new Date().toLocaleTimeString()+ ' — ' + evt;
+      journey.push(line);
+      if (logEl.style.display !== 'none') logEl.textContent = journey.join('\n');
+      journeyEl.textContent = journey.join('\n');
+    }
+
+    // Map data-intent to scores
+    faqs.forEach(f => {
+      const panel = f.querySelector('.panel');
+      const intentKey = f.getAttribute('data-intent');
+
+      f.addEventListener('click', ()=>{
+        const visible = !panel.hidden;
+        panel.hidden = visible;
+        // Add points for clicking / opening
+        increaseScore(intentKey, 30);
+        log('Öffnete: ' + intentKey);
+        updateContext();
+      });
+
+      // simulate dwell time scoring when user hovers or keeps open
+      let hoverTimer = null;
+      f.addEventListener('mouseover', ()=>{
+        hoverTimer = setTimeout(()=>{
+          increaseScore(intentKey, 20);
+          log('Längere Verweildauer bei: ' + intentKey);
+          updateContext();
+        }, 1500);
+      });
+      f.addEventListener('mouseout', ()=>{ clearTimeout(hoverTimer); hoverTimer=null; });
+    });
+
+    function increaseScore(key, pts){
+      // normalize keys
+      const map = {reichweite:'reichweite',kosten:'costs',foerderung:'foerderung',vorteile:'vorteile',nachteile:'nachteile',ladezeit:'ladezeit',geschichte:'geschichte'};
+      const mapped = map[key]||key;
+      if (!(mapped in scores)) return;
+      scores[mapped] += pts;
+      if (scores[mapped] > 100) scores[mapped] = 100;
+      checkThreshold(mapped);
+      renderScores();
+    }
+
+    function renderScores(){
+      scoresEl.innerHTML = Object.keys(scores).map(k=>{
+        return `<div style="margin-bottom:6px"><strong>${k}</strong>: ${scores[k]}%</div>`
+      }).join('');
+      currentContext.textContent = summarizeTopIntents();
+    }
+
+    function summarizeTopIntents(){
+      const sorted = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+      if (sorted[0][1]===0) return '— noch nichts erkannt —';
+      return sorted.slice(0,3).map(s=>`${s[0]} (${s[1]}%)`).join(', ');
+    }
+
+    function checkThreshold(key){
+      // when any score exceeds 60, simulate a proactive action
+      if (scores[key] >= 60){
+        log('Intent "' + key + '" erreicht Schwellenwert. Proaktive Aktion wird ausgeführt.');
+        showChatProactive(key);
+      }
+    }
+
+    function showChatProactive(key){
+      // show chat and add a system message tailored to intent
+      chatWidget.hidden = false;
+      const msg = document.createElement('div');
+      msg.style.marginBottom = '8px';
+      msg.innerHTML = `<div style="font-weight:700">System:</div><div style="font-size:13px;color:var(--muted)">Ich sehe, Sie interessieren sich für <strong>${key}</strong>. Möchten Sie mit einem Experten sprechen oder zuerst einige Infos erhalten?</div>`;
+      chatBody.appendChild(msg);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      // Autosuggest quick replies
+      const actions = document.createElement('div');
+      actions.style.display='flex';actions.style.gap='8px';actions.style.marginTop='8px';
+      const btn1 = document.createElement('button'); btn1.className='btn'; btn1.textContent='Infos anzeigen'; btn1.onclick=()=>showQuickInfo(key);
+      const btn2 = document.createElement('button'); btn2.className='btn ghost'; btn2.textContent='Mit Mitarbeiter verbinden'; btn2.onclick=()=>openAgentModal();
+      actions.appendChild(btn1); actions.appendChild(btn2);
+      chatBody.appendChild(actions);
+    }
+
+    function showQuickInfo(key){
+      const info = document.createElement('div');
+      info.style.marginTop='10px';
+      info.innerHTML = `<div style="font-weight:700">Info (${key}):</div><div style="font-size:13px;color:var(--muted)">Kurze, automatisierte Antwort zum Thema "${key}". Möchten Sie mehr Details oder mit einem Experten sprechen?</div>`;
+      chatBody.appendChild(info);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      log('System zeigte Kurzinfo für: ' + key);
+    }
+
+    sendChat.addEventListener('click', ()=>{
+      const text = chatInput.value.trim();
+      if (!text) return;
+      const bubble = document.createElement('div'); bubble.style.marginTop='8px'; bubble.innerHTML = `<div style="font-weight:700">Sie:</div><div style="font-size:13px;color:var(--muted)">${escapeHtml(text)}</div>`;
+      chatBody.appendChild(bubble);
+      chatInput.value='';
+      chatBody.scrollTop = chatBody.scrollHeight;
+      log('Chatnachricht: ' + text);
+      // naive routing: if user asks to connect
+      if (/mit (einer )?m(i|)tarbeiter|verbinden|agent/i.test(text)){
+        openAgentModal();
+      } else {
+        // simulated bot reply
+        setTimeout(()=>{
+          const bot = document.createElement('div'); bot.style.marginTop='8px'; bot.innerHTML=`<div style="font-weight:700">Bot:</div><div style="font-size:13px;color:var(--muted)">Danke! Ich leite das an unsere Expertin weiter, falls Sie möchten: <em>Mit Mitarbeiter verbinden</em>.</div>`;
+          chatBody.appendChild(bot); chatBody.scrollTop = chatBody.scrollHeight;
+        },700);
+      }
+    });
+
+    function escapeHtml(s){ return s.replace(/[&<>\"]/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+
+    // Agent modal interactions
+    function openAgentModal(){
+      agentModal.style.display='flex';
+      renderJourneyAndScores();
+      log('Besucher wünscht Verbindung mit Agent. Modal geöffnet.');
+    }
+    document.getElementById('endSession').addEventListener('click', ()=>{ agentModal.style.display='none'; log('Agentenverbindung beendet'); });
+    document.getElementById('confirmConnect').addEventListener('click', ()=>{ agentModal.style.display='none'; chatBody.appendChild(createSystemNote('Sie werden jetzt mit einem Mitarbeiter verbunden — Gespräch beginnt...')); chatWidget.hidden=false; log('Besucher verbunden mit Agent'); });
+    document.getElementById('sendTranscript').addEventListener('click', ()=>{ log('Transkript an Agent gesendet'); alert('Transkript wurde (simuliert) an Agent gesendet.'); });
+
+    function renderJourneyAndScores(){
+      journeyEl.textContent = journey.join('\n');
+      scoresEl.innerHTML = Object.entries(scores).map(([k,v])=>`<div style="display:flex;justify-content:space-between;margin-bottom:6px"><div>${k}</div><div>${v}%</div></div>`).join('');
+    }
+
+    function createSystemNote(text){ const div=document.createElement('div'); div.style.marginTop='8px'; div.innerHTML = `<div style="font-weight:700">System:</div><div style="font-size:13px;color:var(--muted)">${text}</div>`; return div; }
+
+    // simulate purchase intent button
+    document.getElementById('simulatePurchase').addEventListener('click', ()=>{
+      increaseScore('reichweite', 40); increaseScore('kosten', 40); increaseScore('foerderung', 40);
+      log('Simulierte Kaufabsicht: hohe Punkte für Reichweite, Kosten, Förderung');
+    });
+
+    document.getElementById('resetDemo').addEventListener('click', ()=>{
+      journey=[]; for (let k in scores) scores[k]=0; renderScores(); journeyEl.textContent='— keine Daten —'; log('Demo zurückgesetzt');
+    });
+
+    document.getElementById('showLog').addEventListener('click', ()=>{ logEl.style.display = logEl.style.display === 'none' ? 'block' : 'none'; log('Ereignislog angezeigt'); });
+
+    function createVisitorEntry(text){ journey.push(new Date().toLocaleTimeString() + ' — ' + text); }
+
+    function updateContext(){ currentContext.textContent = summarizeTopIntents(); renderScores(); }
+
+    // initial render
+    renderScores();
+    log('Demo gestartet');
+
+  </script>
+</body>
+</html>
